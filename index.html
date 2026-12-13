@@ -1,309 +1,472 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Amrin Nimeson | Portfolio and Archive</title>
-<meta name="description" content="The official portfolio of Amrin Nimeson. A repository of projects, engineering work, and academic research documentation.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="icon" type="image/png" href="images/favicon.png">
-<link rel="apple-touch-icon" href="images/favicon.PNG">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amrin Nimeson</title>
+  <meta name="claude:search" content="A one-page personal homepage in a 1990s style, drawn as pixel art under a twinkling night sky with a moon in its real phase, constellations, shooting stars and a hillside with a house and telescope. A short about section and contact links sit in Win95-style windows, with a sun-shaped cursor, visitor counter and under-construction sign.">
 
+  <!-- Fonts: Press Start 2P (headings), VT323 (body), Silkscreen (labels, buttons) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen&family=VT323&display=swap">
 
-<!--
-TemplateMo 621 Luminary
-https://templatemo.com/tm-621-luminary
--->
+  <style>
+    /* ---------- Colours ---------- */
+    :root {
+      color-scheme: dark;
+      --sky-top:    #05061a;
+      --sky-mid:    #0b1440;
+      --sky-low:    #1a237e;
+      --text:       #e8eaf6;   /* starlight white */
+      --moon:       #ffe082;   /* headings */
+      --cyan:       #4dd0e1;   /* links */
+      --red:        #ff5252;   /* email button */
+      --panel:      #0a0f2e;   /* inside of windows */
+      --grey:       #c0c0c0;   /* Win95 grey */
+      --ground:     #03040c;   /* hills and footer */
+      --label-font: 16px "Silkscreen", monospace;
+    }
+
+    /* ---------- Base ---------- */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--sky-top);
+      font: 22px/1.35 "VT323", monospace;
+      overflow-x: clip;
+    }
+    canvas, svg { image-rendering: pixelated; }
+    a { color: var(--cyan); }
+    a:focus-visible { outline: 3px solid var(--moon); outline-offset: 2px; }
+
+    /* ---------- Sky (fixed behind the page) ---------- */
+    #sky {
+      position: fixed; inset: 0; z-index: -2;
+      background: linear-gradient(var(--sky-top), var(--sky-mid) 55%, var(--sky-low));
+    }
+    #stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; }
+
+    /* ---------- Top bar ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 2px;
+      padding: 4px 8px;
+      background: var(--grey);
+      border-bottom: 2px solid #404040;
+      font: var(--label-font);
+    }
+    nav b   { font-weight: 400; padding: 8px 10px; margin-right: 6px; background: #000080; color: #fff; }
+    nav a   { padding: 8px; color: #000; text-decoration: none; }
+    nav a:hover, nav a:focus-visible { background: #000080; color: #fff; outline: none; }
+
+    main { position: relative; max-width: 980px; margin: 0 auto; padding: 24px 14px 40px; }
+
+    /* ---------- Win95 window ---------- */
+    .win {
+      margin-bottom: 34px; padding: 3px;
+      background: var(--grey);
+      border: 2px solid; border-color: #dfdfdf #0a0a0a #0a0a0a #dfdfdf;   /* raised */
+    }
+    .bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 3px 3px 3px 8px;
+      background: #9a9a9a; color: #000;
+      font: var(--label-font);
+    }
+    .bar::before { content: "★"; margin-right: 6px; color: #000080; }
+    .bar span { margin-right: auto; }
+    .bar i {                                     /* fake _ □ × buttons */
+      width: 24px; height: 22px; margin-left: 3px;
+      display: grid; place-items: center;
+      font: 700 14px/1 monospace; font-style: normal;
+      background: var(--grey);
+      border: 2px solid; border-color: #fff #404040 #404040 #fff;
+    }
+    .body {
+      padding: 20px clamp(14px, 3vw, 28px);
+      background: var(--panel);
+      border: 2px solid; border-color: #404040 #fff #fff #404040;      /* sunken */
+    }
+    .body p { margin: 0 0 14px; max-width: 62ch; }
+
+    h1, h2 { font-family: "Press Start 2P", monospace; font-weight: 400; color: var(--moon); line-height: 1.4; }
+    h1 { font-size: clamp(24px, 6.6vw, 54px); margin: 6px 0 18px; letter-spacing: 2px; }
+    h2 { font-size: clamp(13px, 2.4vw, 18px); margin: 0 0 18px; }
+
+    /* ---------- Moon (top right of the about window) ---------- */
+    #moon-box { position: absolute; right: 34px; top: 72px; text-align: center; }
+    #moon     { display: block; width: clamp(72px, 14vw, 128px); margin-left: auto; }
+    #phase    { margin-top: 4px; font: 14px "Silkscreen", monospace; color: var(--moon); }
+    #about .body { padding-right: clamp(14px, 17vw, 170px); }
+    @media (max-width: 600px) {
+      #moon-box { position: static; width: max-content; margin: 0 0 12px auto; }
+      #about .body { padding-right: 14px; }
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-block; min-height: 44px; padding: 11px 14px;
+      font: var(--label-font); color: #000; text-decoration: none;
+      background: var(--grey);
+      border: 2px solid; border-color: #fff #0a0a0a #0a0a0a #fff;
+      box-shadow: 2px 2px 0 #000;
+    }
+    .btn:hover  { background: var(--cyan); }
+    .btn:active { border-color: #0a0a0a #fff #fff #0a0a0a; box-shadow: none; transform: translate(2px, 2px); }
+    .btn.red    { background: var(--red); }
+    .buttons    { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* ---------- Horizon + footer ---------- */
+    #horizon { display: block; width: 100%; height: clamp(150px, 22vw, 270px); }
+    footer   { margin-top: -1px; padding: 10px 14px 40px; text-align: center; background: var(--ground); }
+    footer p { margin: 0 0 16px; }
+
+    .counter   { display: inline-flex; gap: 2px; vertical-align: middle; }
+    .counter b {
+      padding: 4px 3px;
+      font: 400 16px "Press Start 2P", monospace; color: var(--moon);
+      background: #000; border: 2px solid #404040;
+    }
+    .construction {
+      display: inline-block; margin-bottom: 18px; padding: 8px 12px;
+      font: 12px "Press Start 2P", monospace; color: #000;
+      background: repeating-linear-gradient(45deg, var(--moon) 0 10px, #000 10px 20px);
+      border: 3px solid #000;
+    }
+    .construction span { padding: 4px 6px; background: var(--moon); animation: blink 1.2s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ---------- Sun cursor (mouse only) ---------- */
+    .sun-cursor, .sun-cursor * { cursor: none !important; }
+    #sun {
+      display: none; visibility: hidden;
+      position: fixed; left: 0; top: 0; z-index: 99;
+      width: 30px; height: 30px; margin: -15px 0 0 -15px;
+      pointer-events: none;
+    }
+    .sun-cursor #sun { display: block; }
+    #sun.idle .rays-a, #sun.idle .glint { animation: blink .5s steps(1) infinite; }
+    #sun.idle .rays-b                   { animation: blink .5s steps(1) -.25s infinite;   /* opposite frame */ }
+
+    /* ---------- Reduced motion: hold everything still ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
 </head>
 <body>
 
-<svg class="grain" width="100%" height="100%">
-  <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="5" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
-  <rect width="100%" height="100%" filter="url(#n)"/>
-</svg>
-<div class="atmosphere"></div>
+<div id="sky"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
 
-<!-- Nav -->
-<nav class="top-nav" id="topNav">
-  <a href="#" class="nav-brand">Amrin<span>Nimeson</span></a>
-  <ul class="nav-links">
-    <li><a href="#interests">Interests</a></li>
-    <!-- <li><a href="#pricing">Pricing</a></li> -->
-    <li><a href="#testimonials">Travelling</a></li>
-    <li><a href="#contact">Contact Me</a></li>
-    <!--<li><a href="#faq">Contact Me</a></li>-->
-  </ul>
-  <div class="nav-spacer"></div>
+<nav aria-label="Main">
+  <b>AMRIN.NIMESON</b>
+  <a href="#about">about</a> |
+  <a href="#contact">transmit</a>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu">
-  <div class="mobile-menu-inner">
-    <div class="mobile-menu-links">
-      <a href="#hero" class="mobile-menu-link" data-index="01">Home</a>
-      <a href="#interests" class="mobile-menu-link" data-index="02">Interests</a>
-      <a href="#testimonials" class="mobile-menu-link" data-index="03">Travelling</a>
-      <a href="#contact" class="mobile-menu-link" data-index="04">Contact Me</a>
-    </div>
-    <div class="mobile-menu-footer">
-      <a href="mailto:yourname@gmail.com">Email Me</a>
-      <span class="footer-brand" style="font-size: 10px; opacity: 0.5; margin-left: auto;">AMRIN NIMESON — 2026</span>
-    </div>
-  </div>
-</div>
-
-<!-- Side Panels -->
-<nav class="side-panel left" aria-label="Scroll indicators">
-  <span class="side-label">Scroll</span>
-  <div class="side-track"><div class="side-track-fill" id="leftTrack"></div></div>
-  <div class="side-dot active"></div> <div class="side-dot"></div>        <div class="side-dot"></div>        <div class="side-dot"></div>        <div class="side-dot"></div>        <div class="side-readout" id="scrollPct">00</div>
-</nav>
-
-<nav class="side-panel right" aria-label="Status indicators">
-  <span class="side-label">Status</span>
-  <div class="side-track"><div class="side-track-fill" id="rightTrack"></div></div>
-  <div class="side-dot active"></div>
-  <div class="side-dot"></div>
-  <div class="side-dot"></div>
-  <div class="side-dot"></div>
-  <div class="side-dot"></div>
-  <div class="side-readout">LMN</div>
-</nav>
-
-<main class="main">
-
-  <!-- ═══ HERO ═══ -->
-    <section class="hero" id="hero">
-    <div class="hero-grid"></div>
-    
-    <h1>Amrin<br><em>Nimeson</em></h1>
-    <p class="hero-sub">
-      I am a tech enthusiast, who likes to tinker around and learn new things.
-    </p>
-  </section>
-
-   <!-- <div class="hero-ctas">
-      <a href="#pricing" class="btn-primary">Start Free Trial</a>
-      <a href="#features" class="btn-secondary">See How It Works</a>
-    </div>
-    <div class="hero-metrics">
-      <div class="metric">
-        <div class="metric-value"><span class="counter" data-target="99.9" data-decimals="1">0.0</span><span>%</span></div>
-        <div class="metric-label">Uptime SLA</div>
-      </div>
-      <div class="metric">
-        <div class="metric-value"><span class="counter" data-target="4200" data-decimals="0">0</span><span>+</span></div>
-        <div class="metric-label">Teams Active</div>
-      </div>
-      <div class="metric">
-        <div class="metric-value"><span class="counter" data-target="12" data-decimals="0">0</span><span>ms</span></div>
-        <div class="metric-label">Avg Latency</div>
-      </div>
-    </div>
-  </section>-->
-
-  
-
-  <!-- ═══ LOGO TICKER ═══ -->
-  <div class="logo-ticker reveal">
-    <div class="logo-ticker-label">Still trying to figure out my Passion</div>
-    <div class="ticker-track" id="tickerTrack">
-      <span class="ticker-item">Amrin</span><span class="ticker-dot"></span>
-      <span class="ticker-item">Nimeson</span><span class="ticker-dot"></span>
-      <span class="ticker-item">Amrin</span><span class="ticker-dot"></span>
-      <span class="ticker-item">Nimeson</span><span class="ticker-dot"></span>
-      <span class="ticker-item">Amrin</span><span class="ticker-dot"></span>
-      <span class="ticker-item">Nimeson</span><span class="ticker-dot"></span>
-      <span class="ticker-item">Amrin</span><span class="ticker-dot"></span>
-      <span class="ticker-item">Nimeson</span><span class="ticker-dot"></span>
-      <!-- Duplicated for seamless loop -->
-      <span class="ticker-item">Amrin</span><span class="ticker-dot"></span>
-      <span class="ticker-item">Nimeson</span><span class="ticker-dot"></span>
-      <span class="ticker-item">Amrin</span><span class="ticker-dot"></span>
-      <span class="ticker-item">Nimeson</span><span class="ticker-dot"></span>
-      <span class="ticker-item">Amrin</span><span class="ticker-dot"></span>
-      <span class="ticker-item">Nimeson</span><span class="ticker-dot"></span>
-      <span class="ticker-item">Amrin</span><span class="ticker-dot"></span>
-      <span class="ticker-item">Nimeson</span><span class="ticker-dot"></span>
-    </div>
+<main>
+  <div id="moon-box">
+    <canvas id="moon" width="32" height="32" role="img" aria-label="Pixel moon showing tonight's phase"></canvas>
+    <div id="phase"></div>
   </div>
 
-  
-
-  <!-- ═══ INTERESTS ═══ -->
-  <section class="section" id="interests">
-
-    <div class="feature reveal">
-      <div class="feature-visual">
-        <img src="images/amrin-nimeson-tech.jpg" alt="Amrin Nimeson working on an ultrasonic levitation engineering project">
-      </div>
-      <div class="feature-content">
-        <div class="feature-number">01</div>
-        <p class="section-tag">MECHATRONICS & PROTOTYPING</p>
-        <h2 class="section-title">Turning complex code into <strong>physical movement</strong></h2>
-        <p class="section-body">
-          Exploring the intersection of hardware and software through hands-on projects.
-           During high school, I focused on building functional prototypes using Arduino and Raspberry Pi. Used integrated 3D-printed components to develop custom drones and robotic systems.
-        </p>
-      </div>
-    </div>
-
-    <div class="feature reverse reveal">
-      <div class="feature-visual">
-        <img src="images/amrin-nimeson-drumming.jpg" alt="Amrin Nimeson playing the drums during a live performance">
-      </div>
-      <div class="feature-content">
-        <div class="feature-number">02</div>
-        <p class="section-tag">PERCUSSION & PERFORMANCE</p>
-        <h2 class="section-title">Sharing my rhythm under the <strong>stage lights</strong></h2>
-        <p class="section-body">
-          Playing on stage has taught me the importance of timing and confidence, and it remains one of the most rewarding ways I express my creativity outside of my studies.
-        </p>
-      </div>
-    </div>
-
-    <div class="feature reveal">
-      <div class="feature-visual">
-        <img src="images/amrin-nimeson-production.jpg" alt="Amrin Nimeson behind the scenes of a video production and lighting setup">
-      </div>
-      <div class="feature-content">
-        <div class="feature-number">03</div>
-        <p class="section-tag">POST-PRODUCTION & DESIGN</p>
-        <h2 class="section-title">Bringing stories to life, <strong>frame by frame</strong></h2>
-        <p class="section-body">
-          I love the process of storytelling, from being behind the camera to the final edit, spent over 4,000 hours in DaVinci Resolve and After Effects.
-      </div>
-    </div>
-
-  </section>
-
-  <div class="silk-divider reveal"></div>
-
-
-  <!-- ═══ TESTIMONIALS ═══ -->
-  <section class="section section-center" id="testimonials">
-    <p class="section-tag reveal">More than a Hobby,</p>
-    <h2 class="section-title reveal reveal-d1"> I love to <strong>Travel</strong></h2>
-
-    <div class="testimonials-grid">
-
-      <div class="portfolio-container">
-        <div class="image-card">
-         <img src="images/amrin-nimeson-udaipur.jpg" alt="Architectural photography of City Palace Udaipur by Amrin Nimeson" class="card-img">
-        </div>
-      </div>
-
-      <div class="portfolio-container">
-        <div class="image-card">
-         <img src="images/amrin-nimeson-delhi.jpg" alt="Photography of India Gate in Delhi by Amrin Nimeson" class="card-img">
-        </div>
-      </div>
-
-      <div class="portfolio-container">
-        <div class="image-card">
-         <img src="images/amrin-nimeson-mumbai.jpg" alt="Gateway of India in Mumbai captured by Amrin Nimeson" class="card-img">
-        </div>
-      </div>
-
-      
+  <!-- About -->
+  <section class="win" id="about">
+    <div class="bar"><span>about.txt</span><i>_</i><i>□</i><i>×</i></div>
+    <div class="body">
+      <h1>AMRIN NIMESON</h1>
+      <p>I build Arduino and Raspberry Pi projects and 3D-print parts for drones and robots.</p>
+      <p>I play drums, on stage when I can and in my room when I can't.</p>
+      <p>I've spent 4,000+ hours in DaVinci Resolve and After Effects, cutting and colour-grading video.</p>
+      <p>I'm learning physics.</p>
+      <a class="btn" href="https://github.com/Amrin-Nimeson" target="_blank" rel="noopener">[ VIEW ON GITHUB → ]</a>
     </div>
   </section>
 
-  <div class="silk-divider reveal"></div>
-
-  <!-- ═══ INTEGRATIONS ═══ -->
-  <section class="section section-center" id="contact">
-    <p class="section-tag reveal">LET'S TALK</p>
-    <h2 class="section-title reveal reveal-d1">Contact Amrin on</h2>
-    <p class="section-body reveal reveal-d2">I'm Active on all these platforms, but to contact me the fastest, prefer Emailing me!</p>
-
-    <div class="integrations-grid reveal reveal-d3">
-      
-    <a href="mailto:amrinnimeson@gmail.com" class="integration-item">
-    <div class="integration-icon">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="m22 5-10 7L2 5"/></svg>
-    </div>
-    <div class="integration-name">Gmail</div>
-  </a>
-
-  <a href="https://www.linkedin.com/in/amrinnimeson" target="_blank" rel="me noopener noreferrer" class="integration-item">
-    <div class="integration-icon">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-    </div>
-    <div class="integration-name">LinkedIn</div>
-  </a>
-
-
-  <a href="https://github.com/Amrin-Nimeson" target="_blank" rel="me noopener noreferrer" class="integration-item">
-    <div class="integration-icon">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-    </div>
-    <div class="integration-name">GitHub</div>
-  </a>
-
-  <a href="https://leetcode.com/u/amrinnimeson" target="_blank" rel="me noopener noreferrer" class="integration-item">
-    <div class="integration-icon">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-    </div>
-    <div class="integration-name">LeetCode</div>
-  </a>
-
-  <a href="https://instagram.com/" target="_blank" class="integration-item">
-    <div class="integration-icon">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-    </div>
-    <div class="integration-name">Instagram</div>
-  </a>
-  
- 
-
-  
-
-  
-</div>
-
-  </section>
-
-  <div class="silk-divider reveal"></div>
-
-
-
-  <!-- ═══ FOOTER CTA ═══ -->
-  <section class="footer-cta" id="cta">
-    <p class="section-tag reveal">GET IN TOUCH</p>
-    <h2 class="section-title reveal reveal-d1">Building the future, <br><strong>one prototype at a time</strong></h2>
-    <p class="section-body reveal reveal-d2" style="margin: 0 auto;"></p>
-    <div class="footer-ctas reveal reveal-d3">
-      <a href="#" class="btn-primary">Download Resume</a>
-      <a href="#" class="btn-secondary">Linktree</a>
-    </div>
-
-    <div class="footer-bar reveal reveal-d4" style="margin-top: 80px;">
-      <div class="footer-brand">Amrin Nimeson &mdash; 2026</div>
-      <div class="footer-links">
-        <a href="#hero">Back to Top</a>
-        <a href="#interests">Interests</a>
-        <a href="#contact">Contact</a>
-        
-    </div>
-
-  
-</div>
-
-
-    <!--  <div class="footer-links">
-        <a href="#">Privacy</a>
-        <a href="#">Terms</a>
-        <a href="#">Status</a>
-        <span class="footer-credit">Design: <a href="https://templatemo.com" target="_blank" rel="nofollow">TemplateMo</a></span>
-        <span class="footer-credit">Images: <a href="https://unsplash.com" target="_blank" rel="nofollow">Unsplash</a></span>
+  <!-- Contact -->
+  <section class="win" id="contact">
+    <div class="bar"><span>contact.exe</span><i>_</i><i>□</i><i>×</i></div>
+    <div class="body">
+      <h2>TRANSMIT A SIGNAL</h2>
+      <p>Email is the fastest way to reach me. I actually read it.</p>
+      <div class="buttons">
+        <a class="btn red" href="mailto:amrinnime@gmail.com">[ EMAIL ]</a>
+        <a class="btn" href="https://github.com/Amrin-Nimeson" target="_blank" rel="noopener">[ GITHUB ]</a>
+        <a class="btn" href="https://www.linkedin.com/in/amrinnimeson" target="_blank" rel="noopener">[ LINKEDIN ]</a>
+        <a class="btn" href="https://leetcode.com/u/amrinnimeson/" target="_blank" rel="noopener">[ LEETCODE ]</a>
       </div>
-    </div> -->
+    </div>
   </section>
-
 </main>
 
-<script src="script.js"></script>
+<canvas id="horizon" aria-hidden="true"></canvas>
+
+<footer>
+  <p>© 2026 Amrin Nimeson · hand-built under a night sky · you are visitor #<span class="counter" id="counter"></span></p>
+  <div class="construction"><span>UNDER CONSTRUCTION</span></div>
+  <p><a href="#about">↑ back to the top of the sky</a></p>
+</footer>
+
+<!-- Sun cursor, drawn on a 24x24 pixel grid -->
+<svg id="sun" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
+  <path fill="#ffb300" d="M9 7h6v10H9zM8 8h8v8H8zM7 9h10v6H7z"/>
+  <path fill="#ffe082" d="M9 8h5v7H9zM8 9h7v5H8z"/>
+  <path class="glint"  fill="#fff8e1" d="M9 9h2v2H9z"/>
+  <path class="rays-a" fill="#ffe082" d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4z"/>
+  <path class="rays-b" fill="#ffca28" d="M3 3h2v2H3zM5 5h2v2H5zM19 3h2v2h-2zM17 5h2v2h-2zM3 19h2v2H3zM5 17h2v2H5zM19 19h2v2h-2zM17 17h2v2h-2z"/>
+</svg>
+
+<script>
+{
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+
+  // Draw a w x h block of pixels on a canvas context
+  const block = (ctx, x, y, w = 1, h = 1) => ctx.fillRect(Math.round(x), Math.round(y), w, h);
+
+  // Draw a straight line of pixels (t = thickness)
+  function pixelLine(ctx, x1, y1, x2, y2, t = 1) {
+    const steps = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1));
+    for (let i = 0; i <= steps; i++) block(ctx, x1 + (x2 - x1) * i / steps, y1 + (y2 - y1) * i / steps, t, t);
+  }
+
+
+  /* ===== 1. Starfield, constellations, shooting stars =====
+     The canvas is low-res (1 canvas pixel = 3 screen pixels) so stars are hard squares. */
+  const SKY_PIXEL = 3;
+  const sky = $('stars').getContext('2d');
+  const STAR_COLOURS = ['#ffffff', '#e8eaf6', '#cfe3ff', '#a9c8ff', '#fff3c4'];
+
+  // Points are 0..1 inside each box [left, top, width, height]; lines join point numbers.
+  const CONSTELLATIONS = [
+    { // Orion
+      box: [0.05, 0.16, 0.20, 0.40],
+      points: [[.5, 0], [.2, .12], [.78, .18], [.4, .5], [.5, .52], [.6, .54], [.28, .98], [.86, .92]],
+      lines: [[0, 1], [0, 2], [1, 3], [2, 5], [3, 4], [4, 5], [3, 6], [5, 7]],
+    },
+    { // Ursa Major
+      box: [0.40, 0.05, 0.30, 0.20],
+      points: [[0, .3], [.18, .18], [.34, .22], [.5, .32], [.52, .75], [.84, .82], [.88, .35]],
+      lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3]],
+    },
+  ];
+
+  let W, H, stars, meteor = null, nextMeteor = performance.now() + 3000;
+
+  function buildStars() {
+    W = $('stars').width  = Math.ceil(innerWidth  / SKY_PIXEL);
+    H = $('stars').height = Math.ceil(innerHeight / SKY_PIXEL);
+    stars = Array.from({ length: Math.round(W * H / 90) }, () => ({
+      x: Math.random() * W | 0,
+      y: Math.random() * H | 0,
+      size: Math.random() < .12 ? 2 : 1,
+      colour: STAR_COLOURS[Math.random() * STAR_COLOURS.length | 0],
+      phase: Math.random() * 6.28,
+      speed: .4 + Math.random() * 1.6,
+    }));
+  }
+
+  function drawConstellations() {
+    for (const { box: [bx, by, bw, bh], points, lines } of CONSTELLATIONS) {
+      const pts = points.map(([u, v]) => [(bx + u * bw) * W, (by + v * bh) * H]);
+
+      sky.globalAlpha = .35; sky.fillStyle = '#4dd0e1';           // dotted lines
+      for (const [a, b] of lines) {
+        const [x1, y1] = pts[a], [x2, y2] = pts[b];
+        const steps = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1));
+        for (let i = 2; i < steps - 1; i += 3) block(sky, x1 + (x2 - x1) * i / steps, y1 + (y2 - y1) * i / steps);
+      }
+
+      sky.globalAlpha = .85; sky.fillStyle = '#e8eaf6';           // small + shaped stars
+      for (const [x, y] of pts) { block(sky, x - 1, y, 3, 1); block(sky, x, y - 1, 1, 3); }
+    }
+  }
+
+  function drawSky(time) {
+    sky.clearRect(0, 0, W, H);
+    drawConstellations();
+
+    for (const s of stars) {                                      // twinkle
+      sky.globalAlpha = reduceMotion ? .8 : .35 + .65 * Math.abs(Math.sin(s.phase + time / 1000 * s.speed));
+      sky.fillStyle = s.colour;
+      sky.fillRect(s.x, s.y, s.size, s.size);
+    }
+
+    if (!reduceMotion) {                                          // shooting star every 8-15 s
+      if (!meteor && time > nextMeteor) meteor = { x: Math.random() * W * .7, y: Math.random() * H * .35, age: 0 };
+      if (meteor) {
+        for (let i = 0; i < 14; i++) {
+          sky.globalAlpha = 1 - i / 14;
+          sky.fillStyle = i < 2 ? '#ffffff' : '#ffe082';
+          block(sky, meteor.x - 2.2 * i, meteor.y - 1.1 * i);
+        }
+        meteor.x += 2.2; meteor.y += 1.1;
+        if (++meteor.age > 70) { meteor = null; nextMeteor = time + 8000 + Math.random() * 7000; }
+      }
+      requestAnimationFrame(drawSky);
+    }
+    sky.globalAlpha = 1;
+  }
+
+
+  /* ===== 2. Moon in today's real phase ===== */
+  const MONTH = 29.530588853;                                     // days from new moon to new moon
+  const KNOWN_NEW_MOON = Date.UTC(2000, 0, 6, 18, 14);
+  const phase = ((Date.now() - KNOWN_NEW_MOON) / 864e5 % MONTH + MONTH) % MONTH / MONTH;   // 0 new, .5 full
+  const PHASE_NAMES = ['NEW MOON', 'WAXING CRESCENT', 'FIRST QUARTER', 'WAXING GIBBOUS',
+                       'FULL MOON', 'WANING GIBBOUS', 'LAST QUARTER', 'WANING CRESCENT'];
+  const lightPercent = Math.round((1 - Math.cos(2 * Math.PI * phase)) / 2 * 100);
+  $('phase').textContent = `${PHASE_NAMES[Math.round(phase * 8) % 8]} · ${lightPercent}%`;
+
+  function drawMoon() {
+    const moon = $('moon').getContext('2d');
+    const CRATERS = [[10, 10, 2], [19, 8, 1], [20, 17, 3], [11, 20, 2], [15, 25, 1], [24, 23, 1], [7, 15, 1]];
+    const k = Math.cos(2 * Math.PI * phase);
+
+    for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
+      const nx = (x + .5 - 15.5) / 14, ny = (y + .5 - 15.5) / 14;    // -1..1 across the disc
+      if (nx * nx + ny * ny > 1) continue;
+      const edge = Math.sqrt(1 - ny * ny);
+      const lit = phase < .5 ? nx > k * edge : nx < -k * edge;       // which side of the shadow line
+      const crater = CRATERS.some(([cx, cy, r]) => (x - cx) ** 2 + (y - cy) ** 2 <= r * r);
+      moon.fillStyle = lit ? (crater ? '#d9b75a' : '#ffe082') : (crater ? '#1c2450' : '#26306a');
+      moon.fillRect(x, y, 1, 1);
+    }
+  }
+
+
+  /* ===== 3. Horizon: three layers of hills, house, pines, fence, telescope ===== */
+  function drawHorizon() {
+    const canvas = $('horizon'), ctx = canvas.getContext('2d');
+    const w = canvas.width  = Math.ceil(canvas.clientWidth  / 3);
+    const h = canvas.height = Math.ceil(canvas.clientHeight / 3);
+    const px = (x, y, a, b) => block(ctx, x, y, a, b);
+    const paint = colour => ctx.fillStyle = colour;
+    const random = i => { const s = Math.sin(i * 127.1) * 43758.5; return s - Math.floor(s); };   // same every load
+
+    // Fill a hill from its outline f(x) down to the bottom, with a 1px lighter rim on top
+    function hill(f, fill, rim) {
+      for (let x = 0; x < w; x++) {
+        const y = f(x) | 0;
+        paint(fill); px(x, y, 1, h);
+        paint(rim);  px(x, y);
+      }
+    }
+
+    // Pine tree: trunk plus three stacked triangles
+    function pine(x, ground, height) {
+      px(x, ground - 3, 1, 5);
+      [[0, .5], [.25, .78], [.5, 1]].forEach(([from, to], tier) => {
+        const top = ground - 2 - height;
+        for (let y = top + from * height | 0, row = 0; y <= top + to * height; y++, row++) {
+          const half = (row * .55 | 0) + tier;
+          px(x - half, y, half * 2 + 1, 1);
+        }
+      });
+    }
+
+    // Far mountains, then middle hills with small pines
+    hill(x => h * .30 + Math.sin(x * .021 + 2) * h * .10 - Math.abs(Math.sin(x * .067)) * h * .10 + Math.sin(x * .19) * h * .02,
+         '#141c5c', '#26318a');
+    const middle = x => h * .52 + Math.sin(x * .032 + .5) * h * .09 + Math.sin(x * .11) * h * .03;
+    hill(middle, '#0b1038', '#1a2266');
+    paint('#0b1038');
+    for (let x = 0; x < w; x += 5) if (random(x) > .55) pine(x, middle(x) | 0, 6 + random(x + 1) * 7 | 0);
+
+    // Front ground: levelled under the house and telescope, easing back into the slope
+    const houseX = w * .14 | 0, scopeX = w * .80 | 0;
+    const slope = x => h * .76 + Math.sin(x * .028 + 1.3) * h * .05 + Math.sin(x * .09) * h * .015;
+    function levelled(x, centre, radius, y) {
+      const d = Math.abs(x - centre);
+      if (d >= radius * 1.8) return y;
+      const t = d <= radius ? 1 : 1 - (d - radius) / (radius * .8);
+      const ease = t * t * (3 - 2 * t);
+      return y * (1 - ease) + slope(centre) * ease;
+    }
+    const ground = x => levelled(x, scopeX, 10, levelled(x, houseX + 8, 26, slope(x))) | 0;
+
+    const DARK = '#03040c';
+    hill(ground, DARK, DARK);
+    for (let x = 0; x < w; x++) if (random(x + 7) > .7) px(x, ground(x) - 1);   // grass tufts
+
+    // House
+    const g = ground(houseX + 8), X = houseX;
+    px(X, g - 11, 17, 13);                                                   // walls (sunk into ground)
+    for (let j = 0; j < 10; j++) px(X - 2 + j, g - 12 - j, 21 - 2 * j, 1);    // roof
+    px(X + 12, g - 21, 3, 6);                                                // chimney
+    paint('#121a4e'); for (let j = 0; j < 10; j++) px(X - 2 + j, g - 12 - j); // moonlit roof edge
+    paint('#ffe082'); px(X + 3, g - 8, 3, 3); px(X + 12, g - 8, 3, 3);       // windows
+    paint('#c99a3a');                                                        // window crossbars
+    for (const wx of [X + 3, X + 12]) { px(wx + 1, g - 8, 1, 3); px(wx, g - 7, 3, 1); }
+    paint('#1b1606'); px(X + 7, g - 6, 3, 6);                                // door
+
+    // Trees and fence
+    paint(DARK);
+    [[-18, 12], [-10, 18], [27, 24], [34, 14]].forEach(([dx, height]) => pine(X + dx, ground(X + dx), height));
+    for (let i = 0; i < 6; i++) {
+      const fx = X + 42 + i * 5;
+      px(fx, ground(fx) - 4, 1, 6);                 // post
+      if (i < 5) px(fx, ground(fx) - 3, 5, 1);      // rail
+    }
+
+    // Telescope on a tripod
+    const sg = ground(scopeX), mx = scopeX, my = sg - 10;
+    for (const footX of [mx - 6, mx + 1, mx + 5]) pixelLine(ctx, mx, my, footX, sg + 1);   // legs
+    px(mx - 1, my - 1, 3, 2);                         // mount
+    pixelLine(ctx, mx - 6, my + 3, mx + 12, my - 9, 2); // tube
+    px(mx + 11, my - 11, 4, 4);                       // front end
+    pixelLine(ctx, mx - 3, my - 1, mx + 5, my - 6);   // finder scope
+    px(mx - 8, my + 3, 2, 2);                         // eyepiece
+    paint('#26318a'); pixelLine(ctx, mx - 5, my + 2, mx + 11, my - 9);   // moonlit edge
+  }
+
+
+  /* ===== 4. Visitor counter (counts visits in this browser only) ===== */
+  let visits = 1;
+  try {
+    visits = (+localStorage.getItem('an-visits') || 0) + 1;
+    localStorage.setItem('an-visits', visits);
+  } catch (e) { /* storage blocked: show 1 */ }
+  $('counter').innerHTML = String(visits).padStart(6, '0').replace(/\d/g, '<b>$&</b>');
+
+
+  /* ===== 5. Sun cursor: follows the mouse, flickers when the mouse rests ===== */
+  if (matchMedia('(pointer: fine)').matches) {
+    const sun = $('sun');
+    let restTimer;
+    document.documentElement.classList.add('sun-cursor');
+
+    addEventListener('mousemove', e => {
+      sun.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+      sun.style.visibility = 'visible';
+      sun.classList.remove('idle');
+      clearTimeout(restTimer);
+      restTimer = setTimeout(() => sun.classList.add('idle'), 400);
+    });
+    document.addEventListener('mouseleave', () => sun.style.visibility = 'hidden');
+  }
+
+
+  /* ===== Start ===== */
+  buildStars();
+  requestAnimationFrame(drawSky);
+  drawMoon();
+  drawHorizon();
+
+  let resizeTimer;
+  addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      buildStars();
+      drawHorizon();
+      if (reduceMotion) drawSky(0);
+    }, 150);
+  });
+}
+</script>
 </body>
 </html>
